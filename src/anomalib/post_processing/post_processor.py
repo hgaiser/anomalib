@@ -316,10 +316,10 @@ class PostProcessor(nn.Module, Callback):
         Returns:
             torch.Tensor | None: Normalized predictions or None if input is None.
         """
-        if preds is None or norm_min.isnan() or norm_max.isnan():
-            return preds
-        if threshold.isnan():
-            threshold = (norm_max + norm_min) / 2
+        # if preds is None or norm_min.isnan() or norm_max.isnan():
+        #     return preds
+        # if threshold.isnan():
+        #     threshold = (norm_max + norm_min) / 2
         preds = ((preds - threshold) / (norm_max - norm_min)) + 0.5
         return preds.clamp(min=0, max=1)
 
@@ -330,9 +330,9 @@ class PostProcessor(nn.Module, Callback):
         Returns:
             float: Image-level threshold value.
         """
-        if not self._image_threshold.isnan():
-            return self._image_threshold
-        return self._pixel_threshold if self.enable_threshold_matching else torch.tensor(float("nan"))
+        # if not self._image_threshold.isnan():
+        return self._image_threshold
+        # return self._pixel_threshold if self.enable_threshold_matching else torch.tensor(float("nan"))
 
     @property
     def pixel_threshold(self) -> torch.Tensor:
@@ -343,8 +343,8 @@ class PostProcessor(nn.Module, Callback):
         Returns:
             float: Pixel-level threshold value.
         """
-        if not self._pixel_threshold.isnan():
-            return self._pixel_threshold
+        # if not self._pixel_threshold.isnan():
+        #     return self._pixel_threshold
         return self._image_threshold if self.enable_threshold_matching else torch.tensor(float("nan"))
 
     @property
